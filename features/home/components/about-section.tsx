@@ -15,7 +15,7 @@ export function AboutSection() {
 
   return (
     <section aria-labelledby="about-heading" className="border-t">
-      <div className="container grid gap-10 py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+      <div className="container grid gap-8 py-12 md:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
         <div>
           <SectionHeading
             id="about-heading"

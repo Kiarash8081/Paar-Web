@@ -71,52 +71,55 @@ export function CategoryIndex() {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {families.map((family) => (
-            <div
-              key={family.slug}
-              className="group rounded-2xl border bg-background p-5 transition-colors hover:border-brand/50"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary">
-                    <ProductArt category={family.categories[0]} className="h-7 w-7" />
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="text-sm font-bold">{family.title}</h3>
-                    <p className="mt-0.5 line-clamp-1 text-[11px] text-muted-foreground">
-                      {family.description}
-                    </p>
-                  </div>
-                </div>
-                <span className="rounded-full border px-2 py-0.5 text-[10px] text-muted-foreground">
-                  {faDigits(family.items.length)} دسته
-                </span>
-              </div>
-
-              <ul className="mt-4 flex flex-wrap gap-1.5">
-                {family.items.map((item) => (
-                  <li key={item.slug}>
-                    <Link
-                      href={item.href}
-                      className="inline-flex items-center gap-1 rounded-md border bg-card px-2 py-1 text-[10px] font-medium text-foreground transition-colors hover:border-brand hover:text-brand"
+        <div className="mt-8 grid gap-3">
+          {Array.from({ length: Math.ceil(families.length / 2) }, (_, pairIndex) => {
+            const left = families[pairIndex * 2];
+            const right = families[pairIndex * 2 + 1];
+            if (!left) return null;
+            const pair = right ? [left, right] : [left];
+            return (
+              <div key={left.slug} className="rounded-2xl border bg-background p-3 sm:p-4">
+                <div className={`grid gap-4 ${right ? "sm:grid-cols-2" : ""}`}>
+                  {pair.map((family, slot) => (
+                    <div
+                      key={family.slug}
+                      className={slot > 0 ? "border-t border-border/70 pt-4 sm:border-t-0 sm:border-s sm:ps-4 sm:pt-0" : undefined}
                     >
-                      {item.name}
-                      <span className="text-muted-foreground">{faDigits(item.count)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-
-              <Link
-                href={`/product#family-${family.slug}`}
-                className="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold text-brand hover:underline"
-              >
-                مشاهده خانواده {family.title}
-                <ArrowLeft className="h-3 w-3" aria-hidden="true" />
-              </Link>
-            </div>
-          ))}
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary">
+                            <ProductArt category={family.categories[0]} className="h-6 w-6" />
+                          </span>
+                          <div className="min-w-0">
+                            <h3 className="text-sm font-bold">{family.title}</h3>
+                            <p className="mt-0.5 line-clamp-1 text-[11px] text-muted-foreground">
+                              {family.description}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="rounded-full border px-2 py-0.5 text-[10px] text-muted-foreground">
+                          {faDigits(family.items.length)} دسته
+                        </span>
+                      </div>
+                      <ul className="mt-3 flex flex-wrap gap-1.5">
+                        {family.items.slice(0, 6).map((item) => (
+                          <li key={item.slug}>
+                            <Link
+                              href={item.href}
+                              className="inline-flex items-center gap-1 rounded-md border bg-card px-2 py-1 text-[10px] font-medium transition-colors hover:border-brand hover:text-brand"
+                            >
+                              {item.name}
+                              <span className="text-muted-foreground">{faDigits(item.count)}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         <nav aria-label="مسیرهای پیشنهادی" className="mt-8 rounded-2xl border bg-background p-5">
