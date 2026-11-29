@@ -1,0 +1,470 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 97%;
+    --foreground: 0 0% 24%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 24%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 24%;
+
+    --primary: 0 0% 24%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 0 0% 24%;
+
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 48%;
+
+    --accent: 0 0% 93%;
+    --accent-foreground: 0 0% 24%;
+
+    --destructive: 356 91% 47%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 88%;
+    --input: 0 0% 84%;
+    --ring: 0 0% 30%;
+
+    --brand: 0 57% 43%;
+    --brand-foreground: 0 0% 100%;
+
+    --success: 160 84% 32%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 32 95% 44%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 217 91% 50%;
+    --info-foreground: 0 0% 100%;
+
+    --radius: 0.6rem;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 96%;
+
+    --card: 0 0% 11%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 0 0% 16%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 66%;
+
+    --accent: 0 0% 17%;
+    --accent-foreground: 0 0% 96%;
+
+    --destructive: 356 82% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 24%;
+    --ring: 0 0% 82%;
+
+    --brand: 0 67% 52%;
+    --brand-foreground: 0 0% 100%;
+
+    --success: 160 70% 45%;
+    --success-foreground: 0 0% 7%;
+
+    --warning: 32 95% 55%;
+    --warning-foreground: 0 0% 7%;
+
+    --info: 217 91% 65%;
+    --info-foreground: 0 0% 7%;
+
+    --radius: 0.6rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  /* فونت هر زبان: وزیرمتن برای فارسی، فونت سیستمی برای انگلیسی و عربی، استک CJK برای چینی. */
+  html[lang="en"] body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-feature-settings: normal;
+  }
+
+  html[lang="ar"] body {
+    font-family: "Noto Kufi Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    font-feature-settings: normal;
+  }
+
+  html[lang="zh"] body {
+    font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui,
+      sans-serif;
+    font-feature-settings: normal;
+  }
+
+  ::selection {
+    background-color: hsl(var(--brand) / 0.3);
+  }
+
+  /* اعداد فارسی در فونت وزیرمتن با ویژگی‌های استاندارد OpenType نمایش داده می‌شوند؛
+     برای یکدستی، اعداد را در UI به صورت رشته فارسی رندر می‌کنیم. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-balance;
+  }
+
+  p {
+    @apply text-pretty;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* الگوی شبکه‌ای محو برای حس صنعتی؛ بدون گرادیان شدید یا سایه اضافه */
+  .bg-blueprint {
+    background-image:
+      linear-gradient(to left, hsl(var(--border) / 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.55) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  /* شبکه صنعتی با محو شعاعی برای پس‌زمینه Hero؛ الهام از تکنیک Grid Fade در CodePen */
+  .bg-grid-fade {
+    background-image:
+      linear-gradient(to left, hsl(var(--border) / 0.7) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.7) 1px, transparent 1px);
+    background-size: 42px 42px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 30%, transparent 78%);
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 30%, transparent 78%);
+  }
+
+  /* همان شبکه با خطوط روشن برای کارت‌های تیره */
+  .bg-grid-invert {
+    background-image:
+      linear-gradient(to left, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  /* هاله دنبال‌کننده نشانگر روی کارت؛ مختصات با --spot-x/--spot-y از کلاینت ست می‌شود */
+  .spotlight {
+    background: radial-gradient(
+      240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      hsl(var(--brand) / 0.14),
+      transparent 70%
+    );
+  }
+}
+
+/* نوار متحرک آرام؛ چون سایت راست‌به‌چپ است، جابه‌جایی به سمت مثبت X انجام می‌شود
+   تا محتوای تکراری بدون جای خالی به ابتدای مسیر برگردد. */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 48s) linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+/* در چیدمان چپ‌به‌راست جهت حرکت نوار برعکس می‌شود. */
+.marquee-ltr .marquee-track {
+  animation-name: marquee-scroll-ltr;
+}
+
+@keyframes marquee-scroll-ltr {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes border-beam {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* ---------- پوشش حالت تیره برای کلاس‌های ثابت slate ---------- */
+.dark [class~="bg-slate-50"],
+.dark [class~="bg-slate-50/60"],
+.dark [class~="bg-slate-50/70"],
+.dark [class~="bg-slate-50/80"] {
+  background-color: hsl(222 32% 12%);
+}
+
+.dark [class~="bg-slate-100"] {
+  background-color: hsl(222 30% 14%);
+}
+
+.dark [class~="bg-slate-200"] {
+  background-color: hsl(217 26% 21%);
+}
+
+.dark [class~="border-slate-200"],
+.dark [class~="border-slate-300"] {
+  border-color: hsl(var(--border));
+}
+
+.dark [class~="text-slate-900"],
+.dark [class~="text-slate-800"],
+.dark [class~="text-slate-700"] {
+  color: hsl(var(--foreground));
+}
+
+.dark [class~="text-slate-600"],
+.dark [class~="text-slate-500"] {
+  color: hsl(var(--muted-foreground));
+}
+
+.dark .spotlight {
+  background: radial-gradient(
+    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    hsl(var(--brand) / 0.18),
+    transparent 70%
+  );
+}
+
+/* ---------- ویدیوی پس‌زمینه Hero ---------- */
+.hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.05) contrast(1.02);
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 115%, hsl(222 47% 4% / 0.92), transparent 62%),
+    linear-gradient(
+      to top,
+      hsl(222 47% 5% / 0.96) 0%,
+      hsl(222 47% 6% / 0.62) 45%,
+      hsl(222 47% 8% / 0.22) 100%
+    );
+}
+
+.text-shadow-hero {
+  text-shadow: 0 2px 24px rgb(2 6 23 / 0.45);
+}
+
+/* کارت‌های شیشه‌ای روی ویدیو؛ خوانایی را بدون پوشاندن تصویر حفظ می‌کنند. */
+.hero-glass {
+  background: rgb(3 7 18 / 0.34);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ---------- افکت‌های بصری دانش‌بنیان (الهام‌گرفته از کتابخانه‌های UI مدرن) ---------- */
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 6%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-3%, 8%, 0) scale(0.96);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.orbit-spin {
+  animation: orbit-spin 30s linear infinite;
+}
+
+.orbit-spin-reverse {
+  animation: orbit-spin 44s linear infinite reverse;
+}
+
+.knowledge-orbit {
+  animation: orbit-spin 48s linear infinite;
+}
+
+@keyframes guide-label-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.guide-label {
+  animation: guide-label-in 0.45s ease-out both;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  opacity: 0.45;
+  animation: aurora-drift 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.pulse-soft {
+  animation: pulse-soft 5s ease-in-out infinite;
+}
+
+/* حلقه نورانی چرخان دور نشان‌ها و کارت‌های شاخص */
+.glow-ring {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    hsl(var(--brand) / 0.85) 70deg,
+    transparent 150deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: orbit-spin 7s linear infinite;
+  pointer-events: none;
+}
+
+/* درخشش عبوری روی کارت‌ها هنگام هاور */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.16) 48%,
+    transparent 62%
+  );
+  transform: translateX(-140%);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+}
+
+.group:hover .shine::after,
+.shine:hover::after {
+  transform: translateX(140%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-spin,
+  .orbit-spin-reverse,
+  .knowledge-orbit,
+  .aurora-blob,
+  .pulse-soft,
+  .glow-ring::before,
+  .guide-label {
+    animation: none !important;
+  }
+
+  .shine::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  .border-beam-glow::after {
+    animation: none !important;
+    opacity: 0;
+  }
+
+  .spotlight {
+    display: none;
+  }
+
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scroll-hint {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
