@@ -33,6 +33,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# local catalog extract
+/.catalog-extract/
+
 # crawl cache (keep sqlite db)
 /data/html-cache/
 /data/*.db-shm

@@ -7,6 +7,7 @@ import { formatProduct } from "@/lib/catalog";
 import type { ButtonRow, ImageRow, PageRow, ProductRow } from "@/lib/db";
 import type { ContactMap } from "@/lib/db";
 import { localizeImage } from "@/lib/images";
+import { pageExplanation, readableParagraphs } from "@/lib/readable-content";
 
 interface ContentViewProps {
   page: PageRow;
@@ -77,10 +78,8 @@ function cleanImages(images: ImageRow[]): ImageRow[] {
 }
 
 export function ContentView({ page, contacts, product, related = [] }: ContentViewProps) {
-  const paragraphs = page.content
-    .split(/\n{2,}/)
-    .map((p) => p.trim())
-    .filter((p) => p.length > 30);
+  const explanation = pageExplanation(page.path);
+  const paragraphs = explanation ?? readableParagraphs(page.content);
   const images = cleanImages(page.images);
   const productView = product ? formatProduct(product) : null;
   const specs = productView?.specs ?? [];
@@ -96,6 +95,7 @@ export function ContentView({ page, contacts, product, related = [] }: ContentVi
   const links = page.links
     .map((link) => ({ ...link, href: toLocalHref(link.href) }))
     .filter((link): link is ButtonRow & { href: string } => Boolean(link.href))
+    .filter((link) => !/^(Open|Close)\b/i.test(link.label))
     .filter((link) => {
       const path = normalizePath(link.href);
       if (IGNORED_PATHS.has(path) || path === selfPath) return false;
@@ -105,9 +105,10 @@ export function ContentView({ page, contacts, product, related = [] }: ContentVi
     })
     .slice(0, 18);
 
-  const subHeadings = page.headings.filter(
-    (heading) => heading.level >= 2 && heading.text.trim() && heading.text.trim() !== page.title,
-  );
+  const subHeadings = page.headings.filter((heading) => {
+    const text = heading.text.trim();
+    return heading.level >= 2 && text && text !== page.title && !/^(Open|Close)\b/i.test(text);
+  });
   const isProduct = page.type === "product";
 
   return (
@@ -265,12 +266,12 @@ export function ContentView({ page, contacts, product, related = [] }: ContentVi
             </div>
           ) : (
             <p className="rounded-lg border bg-card p-6 text-sm leading-8 text-muted-foreground">
-              توضیحات تکمیلی این صفحه در حال تکمیل است. برای دریافت اطلاعات دقیق با کارشناسان پارلیفت
-              تماس بگیرید.
+              توضیح این صفحه هنوز روی سایت قرار نگرفته است. برای جزئیات همین موضوع با کارشناسان پار
+              تماس بگیرید تا بر اساس ساختمان شما پاسخ داده شود.
             </p>
           )}
 
-          {links.length ? (
+          {!explanation && links.length ? (
             <section aria-labelledby="page-links">
               <h2 id="page-links" className="flex items-center gap-3 text-sm font-semibold text-brand">
                 <span className="h-px w-8 bg-brand" aria-hidden="true" />
@@ -367,7 +368,7 @@ export function ContentView({ page, contacts, product, related = [] }: ContentVi
             </Link>
           </div>
 
-          {subHeadings.length ? (
+          {!explanation && subHeadings.length ? (
             <div className="rounded-xl border bg-card p-6">
               <h2 className="text-sm font-semibold">در این صفحه</h2>
               <ul className="mt-3 space-y-2 text-sm text-muted-foreground">

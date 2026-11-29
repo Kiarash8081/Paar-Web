@@ -14,12 +14,14 @@ interface CatchAllProps {
 export function generateStaticParams() {
   const reserved = new Set([
     "about",
+    "about-us",
     "blog",
     "boards",
     "contact-us",
     "news",
     "product",
     "product-category",
+    "projects",
     "requests",
     "site-map",
     "login",

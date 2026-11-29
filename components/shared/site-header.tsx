@@ -29,6 +29,16 @@ export function SiteHeader({ menu }: SiteHeaderProps) {
   const { fmtNumber } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const onHome = pathname === "/";
+  const overlay = onHome && !scrolled && !menuOpen;
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -45,8 +55,16 @@ export function SiteHeader({ menu }: SiteHeaderProps) {
     isActive(group.href) || group.children.some((child) => isActive(child.href));
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
-      <div className="hidden border-b border-white/10 bg-primary text-white md:block">
+    <header
+      className={cn(
+        "z-40 transition-colors duration-300",
+        onHome ? "fixed inset-x-0 top-0" : "sticky top-0",
+        overlay
+          ? "border-b border-white/10 bg-gradient-to-b from-slate-950/70 to-slate-950/15 text-white"
+          : "border-b bg-background/95 text-foreground backdrop-blur supports-[backdrop-filter]:bg-background/85",
+      )}
+    >
+      <div className={cn("hidden border-b border-white/10 bg-primary text-white md:block", onHome && "md:hidden")}>
         <div className="container flex h-9 items-center justify-between gap-4 text-[11px]">
           <div className="flex items-center gap-5">
             <a
@@ -86,7 +104,13 @@ export function SiteHeader({ menu }: SiteHeaderProps) {
             href="/"
             className={cn(
               "rounded-md px-3 py-2 text-[13px] font-medium transition-colors",
-              pathname === "/" ? "text-brand" : "text-foreground/80 hover:bg-accent hover:text-foreground",
+              pathname === "/"
+                ? overlay
+                  ? "text-white"
+                  : "text-brand"
+                : overlay
+                  ? "text-white/85 hover:bg-white/10 hover:text-white"
+                  : "text-foreground/80 hover:bg-accent hover:text-foreground",
             )}
           >
             خانه
@@ -99,8 +123,12 @@ export function SiteHeader({ menu }: SiteHeaderProps) {
                   className={cn(
                     "rounded-md px-2 py-2 text-[13px] font-medium transition-colors",
                     isGroupActive(group)
-                      ? "text-brand"
-                      : "text-foreground/80 hover:bg-accent hover:text-foreground",
+                      ? overlay
+                        ? "text-white"
+                        : "text-brand"
+                      : overlay
+                        ? "text-white/85 hover:bg-white/10 hover:text-white"
+                        : "text-foreground/80 hover:bg-accent hover:text-foreground",
                   )}
                 >
                   {group.label}
@@ -108,7 +136,12 @@ export function SiteHeader({ menu }: SiteHeaderProps) {
                 <DropdownMenu>
                   <DropdownMenuTrigger
                     aria-label={`زیرمنوی ${group.label}`}
-                    className="inline-flex h-8 w-6 items-center justify-center rounded-md text-foreground/60 outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    className={cn(
+                      "inline-flex h-8 w-6 items-center justify-center rounded-md outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
+                      overlay
+                        ? "text-white/70 hover:bg-white/10 hover:text-white"
+                        : "text-foreground/60 hover:bg-accent hover:text-foreground",
+                    )}
                   >
                     <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
                   </DropdownMenuTrigger>
@@ -150,8 +183,12 @@ export function SiteHeader({ menu }: SiteHeaderProps) {
                 className={cn(
                   "rounded-md px-3 py-2 text-[13px] font-medium transition-colors",
                   isActive(group.href)
-                    ? "text-brand"
-                    : "text-foreground/80 hover:bg-accent hover:text-foreground",
+                    ? overlay
+                      ? "text-white"
+                      : "text-brand"
+                    : overlay
+                      ? "text-white/85 hover:bg-white/10 hover:text-white"
+                      : "text-foreground/80 hover:bg-accent hover:text-foreground",
                 )}
                 aria-current={isActive(group.href) ? "page" : undefined}
               >
@@ -177,7 +214,10 @@ export function SiteHeader({ menu }: SiteHeaderProps) {
           <ThemeMenu />
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border text-foreground"
+            className={cn(
+              "inline-flex h-10 w-10 items-center justify-center rounded-md border",
+              overlay ? "border-white/30 text-white" : "text-foreground",
+            )}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? "بستن منو" : "باز کردن منو"}
