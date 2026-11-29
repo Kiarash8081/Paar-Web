@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight, BadgeCheck } from "lucide-react";
 import { Logo } from "@/components/shared/logo";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { asset } from "@/lib/asset";
 import { useLocale } from "@/lib/i18n/provider";
 
 export function AboutSection() {
@@ -57,7 +58,7 @@ export function AboutSection() {
 
           <div className="relative mt-6 overflow-hidden rounded-xl border border-white/10">
             <Image
-              src="/media/paarlift/company.jpg"
+              src={asset("/media/paarlift/company.jpg")}
               alt="ساختمان مرکزی پار صنعت صعود"
               width={1024}
               height={520}

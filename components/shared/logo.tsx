@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import { site } from "@/lib/site";
 import { useLocale } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
@@ -25,7 +26,7 @@ export function Logo({ className, tone = "light", showWordmark = true, priority 
         )}
       >
         <Image
-          src={site.logo}
+          src={asset(site.logo)}
           alt={alt}
           width={228}
           height={70}
@@ -45,7 +46,7 @@ export function Logo({ className, tone = "light", showWordmark = true, priority 
       )}
     >
       <Image
-        src={site.logo}
+        src={asset(site.logo)}
         alt={alt}
         width={228}
         height={70}

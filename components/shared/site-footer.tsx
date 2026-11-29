@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BadgeCheck, Clock, Mail, MapPin, Network, Phone, Smartphone, Wrench } from "lucide-react";
 import { Logo } from "@/components/shared/logo";
+import { asset } from "@/lib/asset";
 import { normalizeHref } from "@/lib/catalog";
 import { site } from "@/lib/site";
 import type { ContactMap, MenuGroup } from "@/lib/db";
@@ -42,7 +43,7 @@ export function SiteFooter({ menu, contacts }: SiteFooterProps) {
             </Link>
             <div className="w-fit rounded-lg bg-white p-2.5">
               <Image
-                src="/brand/paarlift-footer-logos.png"
+                src={asset("/brand/paarlift-footer-logos.png")}
                 alt="نشان‌های پارلیفت"
                 width={259}
                 height={99}

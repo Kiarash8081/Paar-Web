@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
 
 interface BoardImageProps {
@@ -11,7 +12,7 @@ export function BoardImage({ alt, priority = false, className }: BoardImageProps
   return (
     <div className={cn("relative aspect-[4/3] overflow-hidden bg-slate-100", className)}>
       <Image
-        src="/images/board-placeholder.svg"
+        src={asset("/images/board-placeholder.svg")}
         alt={alt}
         fill
         priority={priority}

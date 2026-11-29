@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { asset } from "@/lib/asset";
 
 let cache: Record<string, string> | null = null;
 
@@ -18,7 +19,6 @@ function load(): Record<string, string> {
 export function localizeImage(src: string): string {
   if (!src) return src;
   const images = load();
-  if (images[src]) return images[src];
-  const normalized = src.replace(/-\d+x\d+(?=\.\w+$)/, "");
-  return images[normalized] ?? src;
+  const mapped = images[src] ?? images[src.replace(/-\d+x\d+(?=\.\w+$)/, "")] ?? src;
+  return mapped.startsWith("/") ? asset(mapped) : mapped;
 }

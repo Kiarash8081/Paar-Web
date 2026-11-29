@@ -1,3 +1,5 @@
+import { asset } from "@/lib/asset";
+
 export const CATEGORY_ART = {
   motor: "/media/paarlift/cache/7fec85475354.png",
   panel: "/media/paarlift/cache/85d703e4d2a5.png",
@@ -47,7 +49,7 @@ const ART_BY_CATEGORY: Record<string, keyof typeof CATEGORY_ART> = {
 };
 
 export function artForCategory(slug?: string | null): string {
-  return CATEGORY_ART[ART_BY_CATEGORY[slug ?? ""] ?? "motor"];
+  return asset(CATEGORY_ART[ART_BY_CATEGORY[slug ?? ""] ?? "motor"]);
 }
 
 export const PRODUCT_DESCENDANTS: Record<string, string[]> = {
