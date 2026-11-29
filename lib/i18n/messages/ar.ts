@@ -104,24 +104,32 @@ export const ar: Dictionary = {
       "بصفتها شركة قائمة على المعرفة، تطوّر بار صنعت سعود الإلكترونيات والتحكم بالحركة والبرمجيات داخلياً؛ والنتيجة أنظمة تحكم بالمصاعد مصممة ومختبرة ومدعومة في إيران.",
     knowledgePoints: [
       {
-        title: "تطوير التقنية داخلياً",
-        description: "يُصمّم عتاد وبرمجيات التحكم بالمصاعد ويُحدّث بواسطة فريق الهندسة الداخلي.",
+        title: "شركة قائمة على المعرفة",
+        description: "هندسة قائمة على المعرفة لإلكترونيات المصاعد والتحكم بالحركة والبرمجيات في إيران.",
       },
       {
-        title: "الاختبار والمعايير",
-        description: "تُختبر المنتجات وتُوثّق وفق متطلبات السلامة وممارسات المعيار EN 81.",
-      },
-      {
-        title: "المعرفة في خدمة المشروع",
-        description: "من اختيار النظام حتى التشغيل، يبقى فريق بار الهندسي إلى جانب المشروع.",
+        title: "مواقع ذات صلة",
+        description: "paarservice.com · emsapp.ir",
       },
     ],
     knowledgeCta: "عن الشركة القائمة على المعرفة",
     knowledgeMoreCta: "منتجات قائمة على المعرفة",
+    foundedYear: "١٣٧٠",
     stats: [
-      { value: "١٣٨٧", label: "بداية النشاط", note: "أكثر من عقد من الخبرة" },
-      { value: "٤", label: "عائلات لوحات التحكم", note: "PAR · TRON · ALPHA · SMART" },
-      { value: "EN 81", label: "معيار التصميم", note: "السلامة والجودة" },
+      {
+        value: "معرفة",
+        label: "مكانة الشركة",
+        note: "هندسة داخلية واختبارات معيارية ودعم متخصص",
+      },
+      {
+        value: "مواقع",
+        label: "مواقع ذات صلة",
+        note: "paarservice.com · emsapp.ir",
+      },
+    ],
+    relatedSites: [
+      { label: "Paar Service", href: "https://paarservice.com" },
+      { label: "EMS App", href: "https://emsapp.ir" },
     ],
     marqueeLabel: "قدرات بار",
     marquee: [

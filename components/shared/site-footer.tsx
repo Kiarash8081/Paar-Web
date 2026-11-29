@@ -35,7 +35,7 @@ export function SiteFooter({ menu, contacts }: SiteFooterProps) {
             </p>
             <Link
               href="/about-us"
-              className="glow-ring inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-white transition-colors hover:bg-white/15"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold text-white transition-colors hover:bg-white/15"
             >
               <BadgeCheck className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
               دانش‌بنیان · ساخت ایران

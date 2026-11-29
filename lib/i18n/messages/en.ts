@@ -104,24 +104,32 @@ export const en: Dictionary = {
       "As a knowledge-based company, Paar Sanaat Soud develops electronics, motion control and software together in-house. The result is elevator control systems designed, tested and supported in Iran.",
     knowledgePoints: [
       {
-        title: "In-house technology",
-        description: "Elevator control hardware and software are designed and updated by our internal engineering team.",
+        title: "Knowledge-based company",
+        description: "Certified knowledge-based engineering for elevator electronics, motion control and software in Iran.",
       },
       {
-        title: "Testing and standards",
-        description: "Products are tested and documented against safety requirements and EN 81 practice.",
-      },
-      {
-        title: "Knowledge for every project",
-        description: "From system selection to commissioning, Paar's engineering team stays with the project.",
+        title: "Related sites",
+        description: "paarservice.com · emsapp.ir",
       },
     ],
     knowledgeCta: "About the knowledge-based company",
     knowledgeMoreCta: "Knowledge-based products",
+    foundedYear: "1370",
     stats: [
-      { value: "1387", label: "Founded", note: "More than a decade of experience" },
-      { value: "4", label: "Controller families", note: "PAR · TRON · ALPHA · SMART" },
-      { value: "EN 81", label: "Design standard", note: "Safety and quality" },
+      {
+        value: "KB",
+        label: "Company status",
+        note: "In-house engineering, standards testing and specialist support",
+      },
+      {
+        value: "Sites",
+        label: "Related sites",
+        note: "paarservice.com · emsapp.ir",
+      },
+    ],
+    relatedSites: [
+      { label: "Paar Service", href: "https://paarservice.com" },
+      { label: "EMS App", href: "https://emsapp.ir" },
     ],
     marqueeLabel: "Paar capabilities",
     marquee: [

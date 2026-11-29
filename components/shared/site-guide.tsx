@@ -5,10 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, ArrowRight, Phone, Package, MessagesSquare, Info, X } from "lucide-react";
+import { asset } from "@/lib/asset";
 import { useLocale } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
 
-const GUIDE_IMAGE = "/brand/paarlift-guide-robot.jpg";
+const GUIDE_IMAGE = asset("/brand/paarlift-guide-robot.png");
 
 export function SiteGuide() {
   const { t, dir } = useLocale();
@@ -71,13 +72,13 @@ export function SiteGuide() {
             />
             <div className="relative flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-black ring-1 ring-white/15">
+                <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-900/40 ring-1 ring-white/15">
                   <Image
                     src={GUIDE_IMAGE}
                     alt=""
                     width={112}
                     height={112}
-                    className="h-full w-full scale-110 object-cover object-[50%_18%]"
+                    className="h-12 w-12 object-contain"
                     priority={false}
                   />
                 </div>
@@ -134,21 +135,21 @@ export function SiteGuide() {
             aria-label={open ? t("guide.close") : t("guide.open")}
             onClick={() => setOpen((value) => !value)}
             className={cn(
-              "group relative flex h-[4.75rem] w-[4.75rem] items-center justify-center overflow-hidden rounded-full bg-black shadow-[0_12px_32px_-8px_rgb(0_0_0/0.45)] ring-2 ring-brand/50 transition-transform duration-300",
+              "group relative flex h-[4.75rem] w-[4.75rem] items-center justify-center overflow-hidden rounded-full bg-background shadow-[0_12px_32px_-8px_rgb(0_0_0/0.35)] ring-2 ring-brand/50 transition-transform duration-300",
               "hover:scale-105 hover:ring-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
               open && "scale-95 ring-brand",
             )}
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 animate-pulse rounded-full bg-brand/20 opacity-70"
+              className="pointer-events-none absolute inset-0 animate-pulse rounded-full bg-brand/15 opacity-70"
             />
             <Image
               src={GUIDE_IMAGE}
               alt=""
               width={96}
               height={96}
-              className="relative h-full w-full scale-110 object-cover object-[50%_12%] transition-transform duration-500 group-hover:scale-125"
+              className="relative h-[4.1rem] w-[4.1rem] object-contain transition-transform duration-500 group-hover:scale-110"
               priority={false}
             />
           </button>

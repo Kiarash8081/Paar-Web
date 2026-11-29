@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SkipLink } from "@/components/shared/skip-link";
+import { PwaRegister } from "@/components/shared/pwa-register";
 import { LocaleProvider } from "@/lib/i18n/provider";
 import { ThemeProvider } from "@/lib/theme/theme-provider";
 import { site } from "@/lib/site";
 import "./globals.css";
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const vazirmatn = localFont({
   src: "./fonts/Vazirmatn.woff2",
@@ -23,6 +26,12 @@ export const metadata: Metadata = {
   description:
     "شرکت دانش‌بنیان پار صنعت صعود (پارلیفت)؛ طراحی و تولید تابلو فرمان، موتور و سیستم‌های کنترل آسانسور با مهندسی داخلی، استاندارد EN 81 و پشتیبانی سراسری.",
   applicationName: site.name,
+  manifest: `${basePath}/manifest.webmanifest`,
+  appleWebApp: {
+    capable: true,
+    title: "Paarlift",
+    statusBarStyle: "default",
+  },
   keywords: [
     "پار صنعت صعود",
     "پارلیفت",
@@ -95,13 +104,15 @@ export default function RootLayout({
       <head>
         {/* باید پیش از رندر اولیه اجرا شود تا پوسته و زبان ذخیره‌شده بدون فلش اعمال شوند. */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script src="/prefs-init.js" />
+        <script src={`${basePath}/prefs-init.js`} />
+        <link rel="apple-touch-icon" href={`${basePath}/brand/paarlift-logo-red.png`} />
       </head>
       <body className="min-h-screen bg-background text-foreground">
         <ThemeProvider>
           <LocaleProvider>
             <SkipLink />
             {children}
+            <PwaRegister />
           </LocaleProvider>
         </ThemeProvider>
       </body>

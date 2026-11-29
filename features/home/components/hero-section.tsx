@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BadgeCheck, ChevronDown, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, ChevronDown, ExternalLink, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { asset } from "@/lib/asset";
 import { useLocale } from "@/lib/i18n/provider";
 
 export function HeroSection() {
@@ -14,6 +15,7 @@ export function HeroSection() {
   const contentRef = useRef<HTMLDivElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const NextIcon = dir === "rtl" ? ArrowLeft : ArrowRight;
+  const relatedSites = dictionary.home.relatedSites;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -34,7 +36,6 @@ export function HeroSection() {
     };
   }, []);
 
-  // ویدیو و پوشش آن با اسکرول محو می‌شوند؛ در حالت کاهش حرکت غیرفعال است.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -77,8 +78,6 @@ export function HeroSection() {
     }
   };
 
-  const stats = dictionary.home.stats;
-
   return (
     <section
       ref={sectionRef}
@@ -93,11 +92,11 @@ export function HeroSection() {
         loop
         playsInline
         preload="metadata"
-        poster="/media/hero-poster.png"
+        poster={asset("/media/hero-poster.png")}
         aria-hidden="true"
         tabIndex={-1}
       >
-        <source src="/media/hero-paarlift.mp4" type="video/mp4" />
+        <source src={asset("/media/hero-paarlift.mp4")} type="video/mp4" />
       </video>
       <div ref={scrimRef} className="hero-scrim" aria-hidden="true" />
 
@@ -109,7 +108,7 @@ export function HeroSection() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/about-us"
-              className="inline-flex items-center gap-2 rounded-full bg-brand px-3 py-1 text-xs font-bold text-brand-foreground shadow-[0_0_24px_hsl(var(--brand)/0.45)] transition-colors hover:bg-brand/90"
+              className="inline-flex items-center gap-2 rounded-full bg-brand px-3 py-1 text-xs font-bold text-brand-foreground transition-colors hover:bg-brand/90"
             >
               <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
               {t("home.knowledgeBadge")}
@@ -174,19 +173,33 @@ export function HeroSection() {
         </div>
 
         <div className="animate-fade-up space-y-5 [animation-delay:340ms]">
-          <dl className="grid grid-cols-3 gap-2 sm:gap-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="hero-glass rounded-lg px-3 py-3 sm:px-5 sm:py-4">
-                <dt className="text-[10px] font-medium text-slate-300 sm:text-xs">{stat.label}</dt>
-                <dd className="mt-1 text-xl font-bold tracking-tight text-white sm:text-3xl">
-                  {stat.value}
-                </dd>
-                <p className="mt-1 hidden text-[11px] leading-5 text-slate-400 sm:block">
-                  {stat.note}
-                </p>
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+            <div className="rounded-xl border border-white/20 bg-slate-950/35 px-4 py-4 backdrop-blur-md sm:px-5 sm:py-5">
+              <p className="text-[11px] font-medium text-slate-300">{dictionary.home.stats[0]?.label}</p>
+              <p className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                {dictionary.home.stats[0]?.value}
+              </p>
+              <p className="mt-2 text-[12px] leading-6 text-slate-400">{dictionary.home.stats[0]?.note}</p>
+            </div>
+
+            <div className="rounded-xl border border-white/20 bg-slate-950/35 px-4 py-4 backdrop-blur-md sm:px-5 sm:py-5">
+              <p className="text-[11px] font-medium text-slate-300">{dictionary.home.stats[1]?.label}</p>
+              <div className="mt-3 flex flex-col gap-2">
+                {relatedSites.map((site) => (
+                  <a
+                    key={site.href}
+                    href={site.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-white transition-colors hover:border-brand/50 hover:bg-brand/15"
+                  >
+                    <span dir="ltr">{site.href.replace(/^https?:\/\//, "")}</span>
+                    <ExternalLink className="h-3.5 w-3.5 text-slate-400 transition-colors group-hover:text-brand" aria-hidden="true" />
+                  </a>
+                ))}
               </div>
-            ))}
-          </dl>
+            </div>
+          </div>
 
           <a
             href="#home-content"

@@ -21,6 +21,10 @@ interface CategoryPageProps {
   params: { slug: string };
 }
 
+export function generateStaticParams() {
+  return getProductCategories().map((category) => ({ slug: category.slug }));
+}
+
 function sortValue(product: { name: string }): number {
   const weight = product.name.match(/(\d{3,4})\s*kg/i)?.[1];
   if (weight) return Number(weight);

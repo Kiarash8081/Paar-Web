@@ -103,24 +103,32 @@ export const zh: Dictionary = {
       "作为知识型企业，Paar Sanaat Soud 在内部协同开发电子、运动控制与软件；由此打造出在伊朗设计、测试并提供支持的电梯控制系统。",
     knowledgePoints: [
       {
-        title: "自主技术研发",
-        description: "电梯控制硬件与软件由内部工程团队设计并持续更新。",
+        title: "知识型企业",
+        description: "在伊朗开展电梯电子、运动控制与软件的知识型工程。",
       },
       {
-        title: "测试与标准",
-        description: "产品依据安全要求与 EN 81 实践进行测试并形成文档。",
-      },
-      {
-        title: "知识服务项目",
-        description: "从系统选型到调试运行，帕尔工程团队始终陪伴项目。",
+        title: "相关网站",
+        description: "paarservice.com · emsapp.ir",
       },
     ],
     knowledgeCta: "了解知识型企业",
     knowledgeMoreCta: "知识型产品",
+    foundedYear: "1370",
     stats: [
-      { value: "1387", label: "创立年份", note: "十余年行业经验" },
-      { value: "4", label: "控制柜系列", note: "PAR · TRON · ALPHA · SMART" },
-      { value: "EN 81", label: "设计标准", note: "安全与品质" },
+      {
+        value: "知识型",
+        label: "企业资质",
+        note: "自主工程、标准测试与专业支持",
+      },
+      {
+        value: "相关",
+        label: "相关网站",
+        note: "paarservice.com · emsapp.ir",
+      },
+    ],
+    relatedSites: [
+      { label: "Paar Service", href: "https://paarservice.com" },
+      { label: "EMS App", href: "https://emsapp.ir" },
     ],
     marqueeLabel: "帕尔能力",
     marquee: [

@@ -5,8 +5,6 @@ import { SiteGuide } from "@/components/shared/site-guide";
 import { getContacts, getMenu } from "@/lib/db";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
-
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   const menu = getMenu();
   const contacts = getContacts();

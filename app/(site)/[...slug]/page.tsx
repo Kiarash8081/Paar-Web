@@ -4,11 +4,33 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ContentView } from "@/features/content/components/content-view";
 import { dedupeProducts, formatProduct } from "@/lib/catalog";
-import { getContacts, getPage, getProduct, getProducts } from "@/lib/db";
+import { getAllPages, getContacts, getPage, getProduct, getProducts } from "@/lib/db";
 import { breadcrumbJsonLd, canonicalPath, pageOpenGraph, productJsonLd } from "@/lib/seo";
 
 interface CatchAllProps {
   params: { slug: string[] };
+}
+
+export function generateStaticParams() {
+  const reserved = new Set([
+    "about",
+    "blog",
+    "boards",
+    "contact-us",
+    "news",
+    "product",
+    "product-category",
+    "requests",
+    "site-map",
+    "login",
+    "register",
+    "dashboard",
+  ]);
+
+  return getAllPages()
+    .map((page) => page.path.replace(/^\//, "").split("/").filter(Boolean))
+    .filter((slug) => slug.length > 0 && !reserved.has(slug[0]!))
+    .map((slug) => ({ slug }));
 }
 
 function safeDecode(value: string): string {

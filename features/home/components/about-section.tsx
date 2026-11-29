@@ -44,14 +44,12 @@ export function AboutSection() {
           </Link>
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl bg-primary p-7 text-white sm:p-9">
-          <div
-            className="bg-grid-invert pointer-events-none absolute inset-0 opacity-60"
-            aria-hidden="true"
-          />
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-primary p-6 text-white sm:p-8">
+          <div className="bg-grid-invert pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+
           <div className="relative flex items-center justify-between gap-4">
             <Logo tone="dark" />
-            <span className="glow-ring inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-bold text-white">
               <BadgeCheck className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
               {t("home.knowledgeBadge")}
             </span>
@@ -62,25 +60,43 @@ export function AboutSection() {
               src="/media/paarlift/company.jpg"
               alt="ساختمان مرکزی پار صنعت صعود"
               width={1024}
-              height={397}
+              height={520}
               sizes="(min-width: 1024px) 40vw, 100vw"
-              className="h-28 w-full object-cover sm:h-32"
+              className="h-40 w-full object-cover sm:h-48"
             />
           </div>
 
-          <div className="relative mt-8">
-            <p className="text-xs text-slate-400">{home.aboutSinceLabel}</p>
-            <p className="mt-1 text-6xl font-bold tracking-tight sm:text-7xl">
-              {home.stats[0]?.value}
+          <div className="relative mt-8 grid gap-6 sm:grid-cols-2 sm:items-end">
+            <div>
+              <p className="text-xs text-slate-400">{home.aboutSinceLabel}</p>
+              <p className="mt-1 text-5xl font-bold tracking-tight sm:text-6xl">{home.foundedYear}</p>
+            </div>
+            <p className="text-[12px] leading-6 text-slate-300 sm:text-end">
+              {home.aboutDescription.slice(0, 110)}…
             </p>
           </div>
 
-          <div className="relative mt-10 divide-y divide-white/10 border-y border-white/10">
+          <div className="relative mt-8 divide-y divide-white/10 border-y border-white/10">
             {home.products.map((product) => (
               <div key={product.name} className="flex items-center justify-between gap-4 py-3">
-                <span className="text-base font-semibold text-white">{product.name}</span>
+                <span className="text-sm font-semibold text-white sm:text-base">{product.name}</span>
                 <span className="text-[11px] text-slate-400">{product.category}</span>
               </div>
+            ))}
+          </div>
+
+          <div className="relative mt-6 flex flex-wrap gap-2">
+            {home.relatedSites.map((site) => (
+              <a
+                key={site.href}
+                href={site.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                dir="ltr"
+                className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] text-slate-200 transition-colors hover:border-brand/50 hover:text-white"
+              >
+                {site.href.replace(/^https?:\/\//, "")}
+              </a>
             ))}
           </div>
         </div>
