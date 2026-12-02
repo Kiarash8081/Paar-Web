@@ -468,3 +468,105 @@
     scroll-behavior: auto;
   }
 }
+
+/* ---------- تایپوگرافی فارسی: خوانایی بیشتر ---------- */
+/* فونت Vazirmatn باید در layout یا تنظیمات next/font بارگذاری شده باشد. */
+html[lang="fa"] body {
+  font-family: "Vazirmatn", "IRANSansX", Tahoma, sans-serif;
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[lang="fa"] h1,
+html[lang="fa"] h2,
+html[lang="fa"] h3,
+html[lang="fa"] h4 {
+  font-weight: 800;
+  line-height: 1.65;
+  letter-spacing: -0.015em;
+}
+
+html[lang="fa"] p,
+html[lang="fa"] li {
+  line-height: 1.9;
+}
+
+/* ---------- بهینه‌سازی صفحه اصلی برای موبایل ---------- */
+@media (max-width: 768px) {
+  /* فضای عمودی سکشن‌ها کمتر می‌شود تا اسکرول طولانی نشود. */
+  main section {
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+  }
+
+  /* دو ستون فقط برای شبکه‌های کارت‌مانند صفحه اصلی. */
+  main .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    align-items: stretch;
+  }
+
+  main .grid > * {
+    min-width: 0;
+    padding: 10px !important;
+  }
+
+  /* اندازه متن کارت‌ها خوانا می‌ماند؛ از ریز کردن افراطی پرهیز می‌کنیم. */
+  main .grid h2,
+  main .grid h3,
+  main .grid h4 {
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+    overflow-wrap: anywhere;
+  }
+
+  main .grid p {
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+    margin-top: 6px;
+  }
+
+  /* توضیحات طولانی کارت‌ها در موبایل کوتاه نمایش داده می‌شوند؛ عنوان و محتوا حذف نمی‌شود. */
+  main .grid > * p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  /* تیتر سکشن‌ها جمع‌وجورتر می‌شوند. */
+  main section h2 {
+    font-size: clamp(20px, 5.5vw, 25px) !important;
+    line-height: 1.55 !important;
+    margin-bottom: 10px;
+  }
+
+  main section > p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+/* گوشی‌های خیلی باریک */
+@media (max-width: 380px) {
+  main .grid {
+    gap: 7px !important;
+  }
+
+  main .grid > * {
+    padding: 8px !important;
+  }
+
+  main .grid h2,
+  main .grid h3,
+  main .grid h4 {
+    font-size: 13px !important;
+  }
+
+  main .grid p {
+    font-size: 12px !important;
+  }
+}

@@ -24,9 +24,9 @@ export default function ContactPage() {
   const sales = contacts.phone_sales ?? "104-107";
   const fax = contacts.fax ?? "79364333";
   const email = contacts.email ?? "info@paarlift.com";
-  const servicePhone = contacts.service_phone ?? "79571000";
-  const nightPhone = contacts.service_night ?? "02122976089";
-  const agencyPhone = contacts.agency_phone ?? "02122971680";
+  const servicePhone = contacts.service_phone ?? "//79571000//";
+  const nightPhone = contacts.service_night ?? "//02122976089//";
+  const agencyPhone = contacts.agency_phone ?? "//02122971680//";
 
   return (
     <div className="container py-10 md:py-14">
