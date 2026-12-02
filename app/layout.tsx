@@ -90,6 +90,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
   themeColor: "#3e3e3e",
   colorScheme: "light dark",
 };
@@ -107,7 +110,7 @@ export default function RootLayout({
         <script src={`${basePath}/prefs-init.js`} />
         <link rel="apple-touch-icon" href={`${basePath}/brand/paarlift-logo-red.png`} />
       </head>
-      <body className="min-h-screen bg-background text-foreground">
+      <body className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground antialiased">
         <ThemeProvider>
           <LocaleProvider>
             <SkipLink />

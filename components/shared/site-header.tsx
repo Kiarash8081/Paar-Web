@@ -386,7 +386,7 @@ export function SiteHeader({ menu }: SiteHeaderProps) {
             <Link
               href="/"
               className={cn(
-                "mb-1 block rounded-xl px-3 py-3 text-sm font-medium transition-colors",
+                "mb-1 block rounded-xl px-3 py-3.5 text-[15px] font-medium transition-colors",
                 pathname === "/"
                   ? "bg-secondary text-brand"
                   : "text-muted-foreground hover:bg-accent"
@@ -406,7 +406,7 @@ export function SiteHeader({ menu }: SiteHeaderProps) {
                     key={group.href}
                     href={normalizeHref(group.href)}
                     className={cn(
-                      "mb-1 block rounded-xl px-3 py-3 text-sm font-medium transition-colors",
+                      "mb-1 block rounded-xl px-3 py-3.5 text-[15px] font-medium transition-colors",
                       isActive(group.href)
                         ? "bg-secondary text-brand"
                         : "text-muted-foreground hover:bg-accent"
@@ -430,7 +430,7 @@ export function SiteHeader({ menu }: SiteHeaderProps) {
                     <Link
                       href={normalizeHref(group.href)}
                       className={cn(
-                        "flex-1 rounded-xl px-3 py-3 text-sm font-medium transition-colors",
+                        "flex-1 rounded-xl px-3 py-3.5 text-[15px] font-medium transition-colors",
                         isGroupActive(group)
                           ? "bg-secondary text-brand"
                           : "text-muted-foreground hover:bg-accent"
@@ -467,7 +467,7 @@ export function SiteHeader({ menu }: SiteHeaderProps) {
 
                       <Link
                         href={normalizeHref(group.href)}
-                        className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-brand hover:bg-accent"
+                        className="block rounded-lg px-3 py-2.5 text-[15px] font-semibold text-brand hover:bg-accent"
                       >
                         مشاهده همه {group.label}
                       </Link>
@@ -477,7 +477,7 @@ export function SiteHeader({ menu }: SiteHeaderProps) {
                         <Link
                           key={child.href}
                           href={normalizeHref(child.href)}
-                          className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                          className="block rounded-lg px-3 py-2.5 text-[15px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                         >
                           {child.label}
                         </Link>

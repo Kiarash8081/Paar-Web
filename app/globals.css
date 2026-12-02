@@ -97,12 +97,15 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-feature-settings: "ss01";
     text-rendering: optimizeLegibility;
+    overflow-x: hidden;
   }
 
   /* فونت هر زبان: وزیرمتن برای فارسی، فونت سیستمی برای انگلیسی و عربی، استک CJK برای چینی. */
@@ -470,11 +473,10 @@
 }
 
 /* ---------- تایپوگرافی فارسی: خوانایی بیشتر ---------- */
-/* فونت Vazirmatn باید در layout یا تنظیمات next/font بارگذاری شده باشد. */
 html[lang="fa"] body {
-  font-family: "Vazirmatn", "IRANSansX", Tahoma, sans-serif;
+  font-family: var(--font-vazirmatn), "Vazirmatn", Tahoma, system-ui, sans-serif;
   font-size: 16px;
-  line-height: 1.9;
+  line-height: 1.85;
   letter-spacing: 0;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -484,89 +486,56 @@ html[lang="fa"] h1,
 html[lang="fa"] h2,
 html[lang="fa"] h3,
 html[lang="fa"] h4 {
-  font-weight: 800;
-  line-height: 1.65;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 html[lang="fa"] p,
 html[lang="fa"] li {
-  line-height: 1.9;
+  line-height: 1.85;
 }
 
-/* ---------- بهینه‌سازی صفحه اصلی برای موبایل ---------- */
-@media (max-width: 768px) {
-  /* فضای عمودی سکشن‌ها کمتر می‌شود تا اسکرول طولانی نشود. */
-  main section {
-    padding-top: 18px !important;
-    padding-bottom: 18px !important;
+/* ---------- موبایل: چیدمان تک‌ستونه مرتب + فونت خوانا ---------- */
+@media (max-width: 767px) {
+  html[lang="fa"] body {
+    font-size: 16.5px;
+    line-height: 1.9;
   }
 
-  /* دو ستون فقط برای شبکه‌های کارت‌مانند صفحه اصلی. */
-  main .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 9px !important;
-    align-items: stretch;
-  }
-
+  /* گریدها را دست‌کاری نمی‌کنیم تا کلاس‌های Tailwind (یک ستون روی موبایل) درست کار کنند. */
   main .grid > * {
     min-width: 0;
-    padding: 10px !important;
   }
 
-  /* اندازه متن کارت‌ها خوانا می‌ماند؛ از ریز کردن افراطی پرهیز می‌کنیم. */
-  main .grid h2,
-  main .grid h3,
-  main .grid h4 {
-    font-size: 14px !important;
-    line-height: 1.65 !important;
-    overflow-wrap: anywhere;
+  /* تیترها در موبایل بزرگ و واضح می‌مانند؛ مثل سلسله‌مراتب دسکتاپ. */
+  main section h1 {
+    font-size: clamp(1.875rem, 8vw, 2.5rem) !important;
+    line-height: 1.35 !important;
   }
 
-  main .grid p {
-    font-size: 13px !important;
-    line-height: 1.7 !important;
-    margin-top: 6px;
-  }
-
-  /* توضیحات طولانی کارت‌ها در موبایل کوتاه نمایش داده می‌شوند؛ عنوان و محتوا حذف نمی‌شود. */
-  main .grid > * p {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-  }
-
-  /* تیتر سکشن‌ها جمع‌وجورتر می‌شوند. */
   main section h2 {
-    font-size: clamp(20px, 5.5vw, 25px) !important;
-    line-height: 1.55 !important;
-    margin-bottom: 10px;
+    font-size: clamp(1.5rem, 6.5vw, 2rem) !important;
+    line-height: 1.4 !important;
   }
 
-  main section > p {
-    font-size: 14px;
-    line-height: 1.8;
-  }
-}
-
-/* گوشی‌های خیلی باریک */
-@media (max-width: 380px) {
-  main .grid {
-    gap: 7px !important;
+  main section h3 {
+    font-size: clamp(1.125rem, 4.5vw, 1.35rem) !important;
+    line-height: 1.45 !important;
   }
 
-  main .grid > * {
-    padding: 8px !important;
+  main section p {
+    font-size: 0.975rem;
+    line-height: 1.9;
   }
 
-  main .grid h2,
-  main .grid h3,
-  main .grid h4 {
-    font-size: 13px !important;
-  }
-
-  main .grid p {
-    font-size: 12px !important;
+  /* جلوگیری از بیرون‌زدگی متن فارسی در عرض کم */
+  main p,
+  main h1,
+  main h2,
+  main h3,
+  main li {
+    overflow-wrap: break-word;
   }
 }

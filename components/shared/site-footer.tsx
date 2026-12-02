@@ -25,12 +25,12 @@ export function SiteFooter({ menu, contacts }: SiteFooterProps) {
   return (
     <footer className="bg-primary text-slate-300">
       <div className="container py-12 sm:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1.1fr_1.1fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1.1fr_1.1fr]">
           <div className="space-y-5">
             <Link href="/" aria-label="صفحه اصلی" className="inline-block rounded-md">
               <Logo tone="dark" />
             </Link>
-            <p className="max-w-sm text-sm leading-7 text-slate-400">
+            <p className="max-w-sm text-[15px] leading-7 text-slate-400 sm:text-sm">
               شرکت دانش‌بنیان پارلیفت؛ طراحی و تولید تابلو فرمان، موتور و سیستم‌های کنترل آسانسور با
               مهندسی داخلی و استاندارد اروپایی، همراه با پشتیبانی فنی سراسری.
             </p>

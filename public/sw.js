@@ -1,5 +1,5 @@
-const CACHE = "paar-web-v1";
-const PRECACHE = ["./", "./manifest.webmanifest", "./brand/paarlift-logo-red.png"];
+const CACHE = "paar-web-v2";
+const PRECACHE = ["./manifest.webmanifest", "./brand/paarlift-logo-red.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -9,15 +9,37 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))),
-    ).then(() => self.clients.claim()),
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
   );
 });
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // برای صفحات HTML همیشه اول شبکه؛ تا نسخه جدید موبایل بلافاصله دیده شود.
+  const isNavigation =
+    request.mode === "navigate" ||
+    request.headers.get("accept")?.includes("text/html");
+
+  if (isNavigation) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => undefined);
+          return response;
+        })
+        .catch(() => caches.match(request)),
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(request).then((cached) => {
